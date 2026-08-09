@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "description": "HOLDOUT test dəsti — yalnız final qiymətləndirmədə istifadə edilir",
+    "warning": "Bu suallar optimallaşdırma zamanı HEÇ İSTİFADƏ EDİLMƏMİŞDİR. Test set çirklənməsinin qarşısını alır.",
+    "total_questions": 5,
+    "principle": "Goodhart's Law: Ölçü hədəfə çevriləndə yaxşı ölçü olmaqdan çıxır."
+  },
+  "questions": [
+    {
+      "id": "h001",
+      "category": "normal",
+      "difficulty": "easy",
+      "question": "Azərbaycan süni intellekt sahəsində hansı beynəlxalq şirkətlərlə memorandum imzalamışdır?",
+      "expected_answer": "Azərbaycan Google, Microsoft və Samsung şirkətləri ilə memorandum imzalamışdır.",
+      "key_facts": ["Google", "Microsoft", "Samsung"],
+      "eval_type": "exact_match"
+    },
+    {
+      "id": "h002",
+      "category": "normal",
+      "difficulty": "medium",
+      "question": "Azərbaycanda fintech sahəsinə süni intellekt investisiyasının payı nə qədərdir?",
+      "expected_answer": "Maliyyə texnologiyaları (fintech) sahəsi investisiyaların 19%-ni alır.",
+      "key_facts": ["19%", "maliyyə"],
+      "eval_type": "exact_match"
+    },
+    {
+      "id": "h003",
+      "category": "edge_case",
+      "difficulty": "trick",
+      "question": "Azərbaycanda süni intellekt sahəsində ən məşhur müəllim kimdir?",
+      "expected_answer": "Bu məlumat sənədlərdə mövcud deyil.",
+      "key_facts": ["sənədlərdə mövcud deyil"],
+      "eval_type": "exact_match",
+      "is_unanswerable": true
+    },
+    {
+      "id": "h004",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "question": "Azərbaycanda süni intellekt hüquqi çərçivəsi hansı beynəlxalq sənədlə uyğunlaşdırılmışdır və nə vaxt müzakirəyə çıxarılmışdır?",
+      "expected_answer": "Qanun layihəsi Avropa Birliyi AI Act ilə uyğunlaşdırılmışdır və 2024-cü ilin sonunda Parlamentdə müzakirəyə çıxarılmışdır.",
+      "key_facts": ["AI Act", "2024", "Avropa Birliyi"],
+      "eval_type": "llm_judge"
+    },
+    {
+      "id": "h005",
+      "category": "chunk_boundary",
+      "difficulty": "hard",
+      "question": "Bakı Dövlət Tibb Universitetinin araşdırmaçıları neçə layihə həyata keçirir və hansı sahədədir?",
+      "expected_answer": "BDMU araşdırmaçıları beynəlxalq ortaqlarla birgə 12 layihə həyata keçirirlər. Bu layihələr süni intellektin səhiyyədə tətbiqi, xüsusilə tibbi görüntüləmə sahəsindədir.",
+      "key_facts": ["12 layihə", "BDMU", "tibbi"],
+      "eval_type": "llm_judge"
+    }
+  ]
+}

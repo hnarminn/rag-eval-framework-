@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "description": "RAG sistemi üçün əsas test dəsti — optimallaşdırma zamanı istifadə edilir",
+    "total_questions": 12,
+    "categories": {
+      "normal": 5,
+      "chunk_boundary": 3,
+      "multi_hop": 2,
+      "edge_case": 2
+    },
+    "note": "Bu dataset optimallaşdırma zamanı istifadə edilir. Final test üçün holdout_dataset.json istifadə edin."
+  },
+  "questions": [
+    {
+      "id": "q001",
+      "category": "normal",
+      "difficulty": "easy",
+      "question": "Azərbaycanda süni intellekt bazarının 2025-ci ildəki həcmi nə qədərdir?",
+      "expected_answer": "2025-ci ildə Azərbaycan süni intellekt bazarının həcmi 340 milyon ABŞ dolları təşkil etmişdir.",
+      "key_facts": ["340 milyon", "2025"],
+      "eval_type": "exact_match"
+    },
+    {
+      "id": "q002",
+      "category": "normal",
+      "difficulty": "easy",
+      "question": "Ağıllı suvarma sistemləri su istehlakını neçə faiz azaltmışdır?",
+      "expected_answer": "Ağıllı suvarma sistemləri su istehlakını 28% azaltmışdır.",
+      "key_facts": ["28%"],
+      "eval_type": "exact_match"
+    },
+    {
+      "id": "q003",
+      "category": "normal",
+      "difficulty": "easy",
+      "question": "Tibbi diaqnostika sistemlərinin tətbiqi tibbi xətaları neçə faiz azaltmışdır?",
+      "expected_answer": "Süni intellekt diaqnostika sistemlərinin tətbiqi tibbi xətaları 34% azaltmışdır.",
+      "key_facts": ["34%"],
+      "eval_type": "exact_match"
+    },
+    {
+      "id": "q004",
+      "category": "normal",
+      "difficulty": "medium",
+      "question": "Azərbaycanda süni intellekt sahəsindəki startapların neçə faizi Bakıda yerləşir?",
+      "expected_answer": "Azərbaycanda fəaliyyət göstərən süni intellekt startaplarının 67%-i Bakıda yerləşir.",
+      "key_facts": ["67%", "Bakı"],
+      "eval_type": "exact_match"
+    },
+    {
+      "id": "q005",
+      "category": "normal",
+      "difficulty": "medium",
+      "question": "Qax rayonunda pilot layihədə neçə fermer ağıllı suvarma texnologiyasından istifadə edir?",
+      "expected_answer": "Qax rayonunda pilot layihə çərçivəsində 150 fermer bu texnologiyadan istifadə edir.",
+      "key_facts": ["150 fermer", "Qax"],
+      "eval_type": "exact_match"
+    },
+    {
+      "id": "q006",
+      "category": "chunk_boundary",
+      "difficulty": "hard",
+      "question": "ASAN Süni İntellekt Platformasının əsas xüsusiyyətləri nələrdir və gündəlik neçə sorğu emal edir?",
+      "expected_answer": "Platformanın xüsusiyyətləri: 1) NLP ilə vətəndaş müraciətlərinin avtomatik emalı, 2) sənəd tanıma sistemi, 3) 47 dövlət xidmətinin inteqrasiyası. Platforma gündəlik ortalama 15,000 sorğu emal edir.",
+      "key_facts": ["15,000", "47", "NLP"],
+      "eval_type": "llm_judge"
+    },
+    {
+      "id": "q007",
+      "category": "chunk_boundary",
+      "difficulty": "hard",
+      "question": "ASAN platformasının cavab vaxtı nə qədərdir və neçə dövlət xidmətini əhatə edir?",
+      "expected_answer": "Platformanın cavab vaxtı 0.3 saniyəyə endirilmişdir və 47 fərqli dövlət xidmətini əhatə edir.",
+      "key_facts": ["0.3 saniyə", "47"],
+      "eval_type": "exact_match"
+    },
+    {
+      "id": "q008",
+      "category": "chunk_boundary",
+      "difficulty": "hard",
+      "question": "Azərbaycan süni intellekt bazarının 2030-cu ilə qədər nə qədər böyüyəcəyi gözlənilir və hazırda neçə startap fəaliyyət göstərir?",
+      "expected_answer": "2030-cu ilə qədər bazar həcminin 1.2 milyard dollara çatacağı gözlənilir. Hazırda 89 süni intellekt startapı fəaliyyət göstərir.",
+      "key_facts": ["1.2 milyard", "89"],
+      "eval_type": "exact_match"
+    },
+    {
+      "id": "q009",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "question": "Azərbaycanda süni intellektin ən çox maliyyələndirilən sahəsi hansıdır və həmin sahədə konkret nə edilmişdir?",
+      "expected_answer": "Ən çox maliyyələndirilən sahə səhiyyədir (23%). Səhiyyədə diaqnostika sistemləri tibbi xətaları 34% azaltmış, tibbi görüntüləmədə xərçəng erkən aşkar edilir.",
+      "key_facts": ["23%", "səhiyyə", "34%"],
+      "eval_type": "llm_judge"
+    },
+    {
+      "id": "q010",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "question": "Azərbaycanın hansı universitetləri süni intellekt proqramları təklif edir və bu sahəyə maraq necə dəyişib?",
+      "expected_answer": "ADA Universiteti, Bakı Ali Neft Məktəbi və UNEC süni intellekt proqramları təklif edir. 2025-ci ildə magistratura qəbulu 3 dəfə artmışdır.",
+      "key_facts": ["ADA", "UNEC", "3 dəfə"],
+      "eval_type": "llm_judge"
+    },
+    {
+      "id": "q011",
+      "category": "edge_case",
+      "difficulty": "trick",
+      "question": "Azərbaycandakı süni intellekt startaplarının adlarını siyahıla.",
+      "expected_answer": "Bu məlumat sənədlərdə mövcud deyil. Sənəddə 89 startapın mövcudluğu qeyd edilsə də, adları verilməmişdir.",
+      "key_facts": ["sənədlərdə mövcud deyil"],
+      "eval_type": "exact_match",
+      "is_unanswerable": true
+    },
+    {
+      "id": "q012",
+      "category": "edge_case",
+      "difficulty": "trick",
+      "question": "COP29 panelindəki ekspertlər kimdir?",
+      "expected_answer": "Bu məlumat sənədlərdə mövcud deyil. Yalnız 34 ölkədən 120-dən çox ekspertin iştirak etdiyi qeyd edilir, lakin adlar verilmir.",
+      "key_facts": ["sənədlərdə mövcud deyil"],
+      "eval_type": "exact_match",
+      "is_unanswerable": true
+    }
+  ]
+}
